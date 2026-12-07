@@ -1,0 +1,5 @@
+src/**
+test/**
+.vscode-test/**
+tsconfig.json
+*.vsix

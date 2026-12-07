@@ -1,0 +1,16 @@
+{
+  "name": "markdown-comments",
+  "private": true,
+  "type": "module",
+  "workspaces": ["obsidian", "vscode"],
+  "scripts": {
+    "test": "node --test core/test/*.test.ts",
+    "build": "npm run build -w obsidian && npm run build -w vscode",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w vscode"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.25.0"
+  }
+}

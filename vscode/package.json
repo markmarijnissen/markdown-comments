@@ -1,0 +1,135 @@
+{
+  "name": "markdown-comments",
+  "displayName": "Markdown Comments",
+  "description": "Threaded comments inside Markdown files: links in the text, a ## Comments section at the end.",
+  "version": "0.1.0",
+  "publisher": "markmarijnissen",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Markdown Comments",
+      "properties": {
+        "markdownComments.author": {
+          "type": "string",
+          "default": "",
+          "description": "Your name on new comments and replies (empty: your user name)."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "markdownComments.create",
+        "title": "Comment"
+      },
+      {
+        "command": "markdownComments.reply",
+        "title": "Reply"
+      },
+      {
+        "command": "markdownComments.resolve",
+        "title": "Resolve",
+        "icon": "$(check)"
+      },
+      {
+        "command": "markdownComments.unresolve",
+        "title": "Reopen",
+        "icon": "$(issue-reopened)"
+      },
+      {
+        "command": "markdownComments.delete",
+        "title": "Delete thread",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "markdownComments.deleteReply",
+        "title": "Delete reply",
+        "icon": "$(close)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "markdownComments.create",
+          "when": "false"
+        },
+        {
+          "command": "markdownComments.reply",
+          "when": "false"
+        },
+        {
+          "command": "markdownComments.resolve",
+          "when": "false"
+        },
+        {
+          "command": "markdownComments.unresolve",
+          "when": "false"
+        },
+        {
+          "command": "markdownComments.delete",
+          "when": "false"
+        },
+        {
+          "command": "markdownComments.deleteReply",
+          "when": "false"
+        }
+      ],
+      "comments/commentThread/context": [
+        {
+          "command": "markdownComments.create",
+          "group": "inline",
+          "when": "commentController == markdown-comments && commentThreadIsEmpty"
+        },
+        {
+          "command": "markdownComments.reply",
+          "group": "inline",
+          "when": "commentController == markdown-comments && !commentThreadIsEmpty && commentThread == open"
+        }
+      ],
+      "comments/commentThread/title": [
+        {
+          "command": "markdownComments.resolve",
+          "group": "navigation",
+          "when": "commentController == markdown-comments && commentThread == open"
+        },
+        {
+          "command": "markdownComments.unresolve",
+          "group": "navigation",
+          "when": "commentController == markdown-comments && commentThread == resolved"
+        },
+        {
+          "command": "markdownComments.delete",
+          "group": "navigation",
+          "when": "commentController == markdown-comments && !commentThreadIsEmpty"
+        }
+      ],
+      "comments/comment/title": [
+        {
+          "command": "markdownComments.deleteReply",
+          "group": "inline",
+          "when": "commentController == markdown-comments && comment == reply"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --platform=node --format=cjs --target=node18 --external:vscode --outfile=dist/extension.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository",
+    "test:vscode": "npm run build && node test/run.cjs"
+  },
+  "devDependencies": {
+    "@types/vscode": "~1.90.0",
+    "@vscode/vsce": "^3.2.0",
+    "@vscode/test-electron": "^2.4.0"
+  }
+}

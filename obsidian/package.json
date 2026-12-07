@@ -1,0 +1,8 @@
+{
+  "name": "markdown-comments-obsidian",
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.ts --bundle --format=cjs --platform=browser --target=es2020 --external:obsidian --external:electron --external:@codemirror/* --outfile=main.js"
+  },
+  "devDependencies": { "obsidian": "^1.8.0" }
+}

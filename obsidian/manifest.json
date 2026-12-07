@@ -1,0 +1,9 @@
+{
+  "id": "markdown-comments",
+  "name": "Markdown Comments",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Collaborative threaded comments using standard Markdown heading links.",
+  "author": "Custom",
+  "isDesktopOnly": false
+}
