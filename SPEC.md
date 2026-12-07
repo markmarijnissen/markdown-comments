@@ -60,7 +60,7 @@ An edit of a thread that doesn't exist changes nothing and answers `not_found`.
 | Folder | What | Status |
 |---|---|---|
 | `core/` | the format's rules: `parseComments`, `anchors`, `withoutComments`, `applyEdit`, `applyToThreads`, `splitAuthor`, `commentDate`; no dependencies | tested (`npm test`) |
-| `vscode/` | VS Code extension: threads in VS Code's comment UI on their links, "+" on a line or selection, reply, resolve, reopen, delete, delete a reply; each action an undoable edit of the document. the date as the comment's time. Setting `markdownComments.author` (default: the user name) | tested in a headless VS Code (`npm run test:vscode -w vscode`) |
+| `vscode/` | VS Code extension: threads in VS Code's comment UI on their links, "+" on a line or selection or "Add Comment" in the editor's right-click menu, reply, resolve, reopen, delete, delete a reply; each action an undoable edit of the document. the date as the comment's time. Setting `markdownComments.author` (default: the user name) | tested in a headless VS Code (`npm run test:vscode -w vscode`) |
 | `obsidian/` | Obsidian plugin: a side panel with the threads (messages rendered as Markdown, with their dates), add, reply, remove a reply, resolve, delete; uses `core/` | builds, not tested |
 
 The Zettelkasten wiki (`zk` repo, module `comments`) has its own copy of `core/comments.ts`; it writes the date in Europe/Amsterdam time.

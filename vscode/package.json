@@ -2,7 +2,7 @@
   "name": "markdown-comments",
   "displayName": "Markdown Comments",
   "description": "Threaded comments inside Markdown files: links in the text, a ## Comments section at the end.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "markmarijnissen",
   "license": "UNLICENSED",
   "engines": {
@@ -27,6 +27,11 @@
       }
     },
     "commands": [
+      {
+        "command": "markdownComments.add",
+        "title": "Add Comment",
+        "category": "Markdown Comments"
+      },
       {
         "command": "markdownComments.create",
         "title": "Comment"
@@ -58,6 +63,10 @@
     ],
     "menus": {
       "commandPalette": [
+        {
+          "command": "markdownComments.add",
+          "when": "editorLangId == markdown"
+        },
         {
           "command": "markdownComments.create",
           "when": "false"
@@ -117,6 +126,13 @@
           "command": "markdownComments.deleteReply",
           "group": "inline",
           "when": "commentController == markdown-comments && comment == reply"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "markdownComments.add",
+          "when": "editorLangId == markdown",
+          "group": "markdownComments@1"
         }
       ]
     }

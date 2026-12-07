@@ -121,6 +121,9 @@ export function activate(context: vscode.ExtensionContext) {
             timer = setTimeout(() => show(e.document), 300);
         }),
 
+        // "Add Comment" in the editor's context menu: VS Code's own new-comment box on the selection or the cursor's line
+        // (its submit is markdownComments.create below)
+        vscode.commands.registerCommand("markdownComments.add", () => vscode.commands.executeCommand("workbench.action.addComment")),
         // the "+" in the gutter or on a selection: a new thread on those lines, on the selected text when there is one
         vscode.commands.registerCommand("markdownComments.create", async (reply: vscode.CommentReply) => {
             const range = reply.thread.range ?? new vscode.Range(0, 0, 0, 0);

@@ -32,5 +32,9 @@ exports.run = async () => {
     assert.ok(disposed);
     await wait(100);
     assert.equal(api.threadsOf(doc.uri).length, 3);
+    // "Add Comment" in the editor's context menu opens VS Code's new-comment box (it runs without an error)
+    const menu = vscode.extensions.getExtension("markmarijnissen.markdown-comments").packageJSON.contributes.menus["editor/context"];
+    assert.equal(menu[0].command, "markdownComments.add");
+    await vscode.commands.executeCommand("markdownComments.add");
     console.log("vscode suite: ok");
 };
