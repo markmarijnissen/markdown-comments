@@ -1,6 +1,6 @@
 {
   "name": "markdown-comments",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Markdown Comments for Claude: a skill to read, answer, add and resolve comments in a Markdown file, and a pane beside the chat with the file's threads.",
   "author": {
     "name": "Mark Marijnissen"
