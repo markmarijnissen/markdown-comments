@@ -1,0 +1,20 @@
+{
+  "name": "markdown-comments",
+  "owner": {
+    "name": "Mark Marijnissen"
+  },
+  "description": "Markdown Comments for Claude.",
+  "plugins": [
+    {
+      "name": "markdown-comments",
+      "source": "./",
+      "description": "Read, answer, add and resolve Markdown Comments: threaded comments inside a Markdown file, in plain Markdown.",
+      "category": "productivity",
+      "keywords": [
+        "markdown",
+        "comments",
+        "review"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "markdown-comments",
+  "version": "0.1.1",
+  "description": "Markdown Comments for Claude: a skill to read, answer, add and resolve comments in a Markdown file, and a pane beside the chat with the file's threads.",
+  "author": {
+    "name": "Mark Marijnissen"
+  },
+  "keywords": [
+    "markdown",
+    "comments",
+    "review"
+  ],
+  "skills": [
+    "./skill/markdown-comments"
+  ],
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "author": {
+      "type": "string",
+      "title": "Author",
+      "description": "Your name on replies written in the pane.",
+      "default": ""
+    }
+  }
+}

@@ -4,9 +4,11 @@
   "type": "module",
   "workspaces": ["obsidian", "vscode"],
   "scripts": {
-    "test": "node --test core/test/*.test.ts",
-    "build": "npm run build -w obsidian && npm run build -w vscode",
-    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w vscode"
+    "test": "node --test core/test/*.spec.ts",
+    "build": "npm run build:skill && npm run build -w obsidian && npm run build -w vscode",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run typecheck -w vscode",
+    "build:skill": "esbuild core/cli.ts --bundle --platform=node --format=esm --target=node18 --outfile=skill/markdown-comments/scripts/comments.mjs && cp SPEC.md skill/markdown-comments/SPEC.md",
+    "test:pane": "claude plugin test ."
   },
   "devDependencies": {
     "typescript": "^5.9.0",
